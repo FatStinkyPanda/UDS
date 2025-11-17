@@ -1,0 +1,371 @@
+# UDS Configuration File
+
+orchestrator:
+  name: "Unified Development System"
+  version: "0.1.0"
+  environment: "${UDS_ENV:development}"
+
+  # Agent management
+  max_concurrent_agents: 10
+  agent_timeout: 3600  # seconds
+  heartbeat_interval: 30  # seconds
+  agent_restart_on_failure: true
+  max_restart_attempts: 3
+
+  # Task management
+  task_queue_size: 1000
+  task_timeout: 7200  # seconds
+  task_retry_enabled: true
+  task_max_retries: 3
+  task_retry_backoff: 2  # exponential backoff multiplier
+
+  # Resource limits
+  max_memory_per_agent: "2Gi"
+  max_cpu_per_agent: "2"
+  total_memory_limit: "16Gi"
+  total_cpu_limit: "16"
+
+# Agent configurations
+agents:
+  coding_agent:
+    enabled: true
+    count: 3
+    llm_provider: "anthropic"
+    model: "claude-sonnet-4"
+    temperature: 0.7
+    max_tokens: 4096
+    tools:
+      - "serena"
+      - "opencode"
+      - "git"
+      - "file_operations"
+    capabilities:
+      - "code_generation"
+      - "code_refactoring"
+      - "debugging"
+      - "code_review"
+    memory_sectors:
+      - "procedural"
+      - "episodic"
+
+  review_agent:
+    enabled: true
+    count: 2
+    llm_provider: "openai"
+    model: "gpt-4"
+    temperature: 0.3
+    max_tokens: 4096
+    tools:
+      - "sonarqube"
+      - "git"
+      - "static_analysis"
+    capabilities:
+      - "code_review"
+      - "quality_analysis"
+      - "security_scanning"
+      - "best_practices"
+    memory_sectors:
+      - "semantic"
+      - "reflective"
+
+  documentation_agent:
+    enabled: true
+    count: 1
+    llm_provider: "anthropic"
+    model: "claude-sonnet-4"
+    temperature: 0.5
+    max_tokens: 8192
+    tools:
+      - "docusaurus"
+      - "markdown"
+      - "code_analysis"
+    capabilities:
+      - "documentation_generation"
+      - "api_documentation"
+      - "tutorial_creation"
+      - "readme_generation"
+    memory_sectors:
+      - "semantic"
+      - "episodic"
+
+  testing_agent:
+    enabled: true
+    count: 2
+    llm_provider: "anthropic"
+    model: "claude-sonnet-4"
+    temperature: 0.4
+    max_tokens: 4096
+    tools:
+      - "pytest"
+      - "jest"
+      - "coverage"
+      - "code_analysis"
+    capabilities:
+      - "test_generation"
+      - "test_execution"
+      - "coverage_analysis"
+      - "test_optimization"
+    memory_sectors:
+      - "procedural"
+      - "episodic"
+
+  deployment_agent:
+    enabled: true
+    count: 1
+    llm_provider: "anthropic"
+    model: "claude-sonnet-4"
+    temperature: 0.2
+    max_tokens: 4096
+    tools:
+      - "argocd"
+      - "docker"
+      - "kubernetes"
+      - "ci_cd"
+    capabilities:
+      - "containerization"
+      - "deployment"
+      - "orchestration"
+      - "rollback"
+    memory_sectors:
+      - "procedural"
+      - "episodic"
+
+  research_agent:
+    enabled: true
+    count: 1
+    llm_provider: "anthropic"
+    model: "claude-sonnet-4"
+    temperature: 0.6
+    max_tokens: 8192
+    tools:
+      - "jupyter"
+      - "data_analysis"
+      - "code_search"
+    capabilities:
+      - "code_analysis"
+      - "pattern_detection"
+      - "best_practices_research"
+      - "technology_evaluation"
+    memory_sectors:
+      - "semantic"
+      - "reflective"
+
+  workflow_agent:
+    enabled: true
+    count: 1
+    llm_provider: "anthropic"
+    model: "claude-sonnet-4"
+    temperature: 0.5
+    max_tokens: 4096
+    tools:
+      - "n8n"
+      - "automation"
+      - "integration"
+    capabilities:
+      - "workflow_automation"
+      - "integration_setup"
+      - "event_handling"
+    memory_sectors:
+      - "procedural"
+      - "episodic"
+
+# Memory system (OpenMemory)
+memory:
+  provider: "openmemory"
+  url: "http://localhost:8000"
+  enabled: true
+
+  # Memory sectors
+  sectors:
+    semantic:
+      enabled: true
+      weight: 0.25
+      decay_rate: 0.01
+    episodic:
+      enabled: true
+      weight: 0.25
+      decay_rate: 0.05
+    procedural:
+      enabled: true
+      weight: 0.25
+      decay_rate: 0.02
+    emotional:
+      enabled: true
+      weight: 0.15
+      decay_rate: 0.03
+    reflective:
+      enabled: true
+      weight: 0.10
+      decay_rate: 0.04
+
+  # Storage settings
+  persistence_path: "./memory/data"
+  backup_enabled: true
+  backup_interval: 3600  # seconds
+  max_memories: 100000
+  compression_enabled: true
+
+  # Retrieval settings
+  similarity_threshold: 0.7
+  max_results: 10
+  use_temporal_decay: true
+
+# Communication bus
+communication:
+  type: "redis"  # redis, rabbitmq, or internal
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    password: null
+    ssl: false
+
+  message_ttl: 3600  # seconds
+  max_message_size: 1048576  # 1MB in bytes
+  retry_attempts: 3
+  retry_delay: 1  # seconds
+
+# File lock manager
+file_locks:
+  enabled: true
+  type: "redis"  # redis or filesystem
+  timeout: 300  # seconds
+  max_queue_size: 100
+  deadlock_detection: true
+  deadlock_timeout: 600  # seconds
+
+  # Lock priorities
+  priorities:
+    critical: 10
+    high: 7
+    medium: 5
+    low: 3
+
+# LLM providers
+llm_providers:
+  anthropic:
+    api_key: "${ANTHROPIC_API_KEY}"
+    default_model: "claude-sonnet-4"
+    max_retries: 3
+    timeout: 60
+
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    organization: "${OPENAI_ORG_ID:}"
+    default_model: "gpt-4"
+    max_retries: 3
+    timeout: 60
+
+  google:
+    api_key: "${GOOGLE_API_KEY}"
+    default_model: "gemini-pro"
+    max_retries: 3
+    timeout: 60
+
+# Integration configurations
+integrations:
+  ag2:
+    enabled: true
+    max_rounds: 50
+    human_in_the_loop: false
+
+  crewai:
+    enabled: true
+    verbose: true
+    memory_enabled: true
+
+  langgraph:
+    enabled: true
+    checkpointer_type: "sqlite"
+    checkpointer_path: "./memory/checkpoints"
+
+  serena:
+    enabled: true
+    workspace_path: "${WORKSPACE_PATH:.}"
+    language_servers:
+      python: true
+      javascript: true
+      typescript: true
+
+  sonarqube:
+    enabled: true
+    url: "${SONARQUBE_URL:http://localhost:9000}"
+    token: "${SONARQUBE_TOKEN}"
+    project_key: "uds"
+    quality_gate: "strict"
+    fail_on_quality_gate: true
+    scan_on_commit: true
+
+  argocd:
+    enabled: true
+    url: "${ARGOCD_URL:http://localhost:8080}"
+    token: "${ARGOCD_TOKEN}"
+    namespace: "argocd"
+    auto_sync: false
+    self_heal: true
+
+  n8n:
+    enabled: true
+    url: "${N8N_URL:http://localhost:5678}"
+    api_key: "${N8N_API_KEY}"
+    webhook_url: "${N8N_WEBHOOK_URL}"
+
+  jupyter:
+    enabled: true
+    kernel_manager: "local"
+    default_kernel: "python3"
+    notebook_dir: "./notebooks/jupyter"
+
+  docusaurus:
+    enabled: true
+    site_dir: "./docs/docusaurus"
+    build_on_update: true
+    serve_port: 3000
+
+# Monitoring and logging
+logging:
+  level: "${UDS_LOG_LEVEL:INFO}"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "json"  # json or text
+  output: "file"  # file, stdout, or both
+  file_path: "./logs/uds.log"
+  max_file_size: 104857600  # 100MB
+  backup_count: 10
+  structured: true
+  include_timestamp: true
+  include_caller: true
+
+monitoring:
+  enabled: true
+  prometheus:
+    enabled: true
+    port: 9090
+    endpoint: "/metrics"
+
+  dashboards:
+    enabled: true
+    update_interval: 5  # seconds
+
+  metrics:
+    - "agent_utilization"
+    - "task_completion_rate"
+    - "file_lock_contention"
+    - "memory_hit_rate"
+    - "code_quality_score"
+    - "deployment_frequency"
+    - "error_rate"
+
+# Security
+security:
+  api_key_encryption: true
+  agent_sandboxing: true
+  code_scanning: true
+  vulnerability_blocking: true
+  audit_trail: true
+  audit_log_path: "./logs/audit.log"
+
+# Development settings
+development:
+  debug: false
+  auto_reload: true
+  profiling: false
+  mock_llm_responses: false

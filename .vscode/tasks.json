@@ -1,0 +1,261 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "UDS: Start Orchestrator",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "orchestrator.main"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "runOptions": {
+        "runOn": "default"
+      }
+    },
+    {
+      "label": "UDS: Start Orchestrator (Development)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "orchestrator.main",
+        "--dev",
+        "--log-level=DEBUG"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "UDS: Stop All Agents",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "orchestrator.cli",
+        "stop-all"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Install Dependencies",
+      "type": "shell",
+      "command": "pip",
+      "args": [
+        "install",
+        "-e",
+        ".[dev]"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "UDS: Run Tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/pytest",
+      "args": [
+        "tests/",
+        "-v",
+        "--cov=orchestrator",
+        "--cov-report=html"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "UDS: Run SonarQube Analysis",
+      "type": "shell",
+      "command": "sonar-scanner",
+      "args": [
+        "-Dsonar.projectKey=uds",
+        "-Dsonar.sources=.",
+        "-Dsonar.host.url=http://localhost:9000"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Start SonarQube",
+      "type": "shell",
+      "command": "docker-compose",
+      "args": [
+        "up",
+        "-d",
+        "sonarqube"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Start OpenMemory",
+      "type": "shell",
+      "command": "docker-compose",
+      "args": [
+        "up",
+        "-d",
+        "openmemory"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Start All Services",
+      "type": "shell",
+      "command": "docker-compose",
+      "args": [
+        "up",
+        "-d"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "UDS: Stop All Services",
+      "type": "shell",
+      "command": "docker-compose",
+      "args": [
+        "down"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: View Agent Status",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "orchestrator.cli",
+        "status"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "UDS: View Memory Stats",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "orchestrator.cli",
+        "memory",
+        "stats"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Build Docusaurus",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/docs/docusaurus"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Serve Docusaurus",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "serve"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/docs/docusaurus"
+      },
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "UDS: Deploy to ArgoCD",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "orchestrator.cli",
+        "deploy"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Format Code",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/black",
+      "args": [
+        "orchestrator/",
+        "tests/"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Type Check",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/mypy",
+      "args": [
+        "orchestrator/"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Lint Code",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/flake8",
+      "args": [
+        "orchestrator/",
+        "tests/"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UDS: Clean Build Artifacts",
+      "type": "shell",
+      "command": "find",
+      "args": [
+        ".",
+        "-type",
+        "d",
+        "(",
+        "-name",
+        "__pycache__",
+        "-o",
+        "-name",
+        "*.egg-info",
+        "-o",
+        "-name",
+        ".pytest_cache",
+        "-o",
+        "-name",
+        ".mypy_cache",
+        ")",
+        "-exec",
+        "rm",
+        "-rf",
+        "{}",
+        "+"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

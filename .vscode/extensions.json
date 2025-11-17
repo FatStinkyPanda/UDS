@@ -1,0 +1,81 @@
+{
+  "recommendations": [
+    // Python development
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.black-formatter",
+    "ms-python.pylint",
+    "ms-python.flake8",
+    "ms-python.mypy-type-checker",
+    "ms-python.debugpy",
+
+    // Jupyter
+    "ms-toolsai.jupyter",
+    "ms-toolsai.jupyter-keymap",
+    "ms-toolsai.jupyter-renderers",
+    "ms-toolsai.vscode-jupyter-cell-tags",
+    "ms-toolsai.vscode-jupyter-slideshow",
+
+    // Docker and Kubernetes
+    "ms-azuretools.vscode-docker",
+    "ms-kubernetes-tools.vscode-kubernetes-tools",
+
+    // Git
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github",
+    "donjayamanne.githistory",
+
+    // YAML and JSON
+    "redhat.vscode-yaml",
+    "tamasfe.even-better-toml",
+
+    // Code quality
+    "sonarsource.sonarlint-vscode",
+
+    // AI assistance
+    "github.copilot",
+    "github.copilot-chat",
+
+    // Markdown
+    "yzhang.markdown-all-in-one",
+    "shd101wyy.markdown-preview-enhanced",
+
+    // REST Client (for API testing)
+    "humao.rest-client",
+
+    // Database
+    "mtxr.sqltools",
+
+    // Testing
+    "littlefoxteam.vscode-python-test-adapter",
+
+    // Task management
+    "gruntfuggly.todo-tree",
+
+    // Remote development
+    "ms-vscode-remote.remote-containers",
+    "ms-vscode-remote.remote-ssh",
+
+    // Prettier for formatting
+    "esbenp.prettier-vscode",
+
+    // OpenCode support
+    "nullure.openmemory-vscode",
+
+    // Workflows
+    "n8n-io.n8n-vscode",
+
+    // Documentation
+    "sumneko.lua",
+
+    // Environment variables
+    "irongeek.vscode-env",
+
+    // Live Server for Docusaurus
+    "ritwickdey.liveserver",
+
+    // Error Lens
+    "usernamehw.errorlens"
+  ],
+  "unwantedRecommendations": []
+}

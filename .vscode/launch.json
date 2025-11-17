@@ -1,0 +1,97 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "UDS: Debug Orchestrator",
+      "type": "python",
+      "request": "launch",
+      "module": "orchestrator.main",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "UDS_ENV": "development",
+        "UDS_LOG_LEVEL": "DEBUG"
+      },
+      "args": [
+        "--dev"
+      ]
+    },
+    {
+      "name": "UDS: Debug Single Agent",
+      "type": "python",
+      "request": "launch",
+      "module": "orchestrator.agents.coding_agent",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "UDS_ENV": "development"
+      }
+    },
+    {
+      "name": "UDS: Debug Tests",
+      "type": "python",
+      "request": "launch",
+      "module": "pytest",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "args": [
+        "tests/",
+        "-v",
+        "-s"
+      ]
+    },
+    {
+      "name": "UDS: Debug Communication Bus",
+      "type": "python",
+      "request": "launch",
+      "module": "orchestrator.core.communication_bus",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "UDS: Attach to Running Orchestrator",
+      "type": "python",
+      "request": "attach",
+      "connect": {
+        "host": "localhost",
+        "port": 5678
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}",
+          "remoteRoot": "."
+        }
+      ]
+    },
+    {
+      "name": "Docker: Debug Orchestrator in Container",
+      "type": "docker",
+      "request": "launch",
+      "preLaunchTask": "docker-run: debug",
+      "python": {
+        "pathMappings": [
+          {
+            "localRoot": "${workspaceFolder}",
+            "remoteRoot": "/app"
+          }
+        ],
+        "projectType": "general"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "UDS: Debug Full Stack",
+      "configurations": [
+        "UDS: Debug Orchestrator",
+        "UDS: Attach to Running Orchestrator"
+      ],
+      "stopAll": true
+    }
+  ]
+}
